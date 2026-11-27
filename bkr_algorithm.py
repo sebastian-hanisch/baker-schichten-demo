@@ -209,6 +209,6 @@ def milp_optimum(adj, time_limit: float = 60.0) -> Optimum:
     for i, row in enumerate(rows):
         for v in row:
             matrix[i, v] = 1
-    res = milp(-np.ones(n), constraints=LinearConstraint(matrix.tocsr(), -np.inf, 1), integrality=np.ones(n), bounds=Bounds(0, 1), options={"time_limit": time_limit})
+    res = milp(-np.ones(n), constraints=LinearConstraint(matrix.tocsr(), -np.inf, 1), integrality=np.ones(n), bounds=Bounds(0, 1), options={"mip_rel_gap": 0.0, "time_limit": time_limit})
     value = None if res.x is None else int(round(-res.fun))
     return Optimum(value, res.status == 0, time.perf_counter() - t0)
